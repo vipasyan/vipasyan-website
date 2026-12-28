@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteContent as c } from '../content/site';
+---
+<BaseLayout title={`Impressum — ${c.name}`} description="Legal notice and contact information for this professional website.">
+  <div class="shell legal-page"><span class="kicker">LEGAL / IDENTIFICATION</span><h1>Impressum.</h1>{!c.publicationApproved && <div class="legal-alert"><p><strong>Publication details required.</strong> This professional and freelance portfolio may require an Impressum under German § 5 DDG. Obtain a review of the applicable details before making the site public.</p></div>}
+    <h2>Site operator</h2><dl><dt>Full legal name</dt><dd>{c.legal.operatorName || '[To be supplied]'}</dd><dt>Service address</dt><dd>{c.legal.serviceAddress || '[To be supplied — do not use a home address without choosing to publish it]'}</dd><dt>Email</dt><dd>{c.email || '[To be supplied]'}</dd><dt>Further rapid contact</dt><dd>{c.legal.contactMethod || '[To be reviewed]'}</dd><dt>Business details, if applicable</dt><dd>{c.legal.businessDetails || '[Register, VAT ID, regulator or other applicable details to be reviewed]'}</dd></dl>
+    {!c.publicationApproved && <p>The required disclosures depend on the operator’s actual professional status and activities. Do not publish placeholder text as a completed legal notice.</p>}
+  </div>
+</BaseLayout>
