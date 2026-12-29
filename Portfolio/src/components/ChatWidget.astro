@@ -1,0 +1,90 @@
+---
+import { chatContent } from '../content/chat';
+import { path } from '../lib/paths';
+---
+
+<div class="chat-widget" data-chat-widget>
+  <button class="chat-launcher" type="button" aria-expanded="false" aria-controls="chat-panel" data-chat-launcher>
+    <span class="chat-launcher-icon" aria-hidden="true">✦</span>
+    <span>Ask a question</span>
+  </button>
+
+  <section class="chat-panel" id="chat-panel" aria-label="Automated chat" hidden data-chat-panel>
+    <div class="chat-header">
+      <div><strong>Ask a question</strong><span>Instant, prepared replies</span></div>
+      <button class="chat-close" type="button" aria-label="Close chat" data-chat-close>×</button>
+    </div>
+    <div class="chat-messages" role="log" aria-label="Chat messages" aria-live="polite" aria-relevant="additions" data-chat-messages>
+      <p class="chat-message chat-message-bot">{chatContent.welcome}</p>
+    </div>
+    {chatContent.replies.length > 0 && <div class="chat-suggestions" aria-label="Suggested questions">
+      {chatContent.replies.map((item) => <button type="button" data-chat-question={item.question}>{item.question}</button>)}
+    </div>}
+    <form class="chat-form" data-chat-form>
+      <label class="chat-input-label" for="chat-input">Your question</label>
+      <div class="chat-input-row">
+        <input id="chat-input" name="question" type="text" autocomplete="off" maxlength="500" required placeholder="Type your question…" data-chat-input />
+        <button type="submit" aria-label="Send question">Send</button>
+      </div>
+    </form>
+    <p class="chat-disclaimer">Automated replies. This chat is not monitored live. <a href={path('#contact')}>Contact</a></p>
+  </section>
+</div>
+
+<script>
+  import { chatContent } from '../content/chat';
+
+  const widget = document.querySelector<HTMLElement>('[data-chat-widget]');
+  const launcher = widget?.querySelector<HTMLButtonElement>('[data-chat-launcher]');
+  const panel = widget?.querySelector<HTMLElement>('[data-chat-panel]');
+  const close = widget?.querySelector<HTMLButtonElement>('[data-chat-close]');
+  const form = widget?.querySelector<HTMLFormElement>('[data-chat-form]');
+  const input = widget?.querySelector<HTMLInputElement>('[data-chat-input]');
+  const messages = widget?.querySelector<HTMLElement>('[data-chat-messages]');
+
+  function setOpen(open: boolean) {
+    if (!panel || !launcher) return;
+    panel.hidden = !open;
+    launcher.setAttribute('aria-expanded', String(open));
+    if (open) input?.focus();
+    else launcher.focus();
+  }
+
+  function addMessage(message: string, sender: 'bot' | 'user') {
+    if (!messages) return;
+    const bubble = document.createElement('p');
+    bubble.className = `chat-message chat-message-${sender}`;
+    bubble.textContent = message;
+    messages.append(bubble);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function normalize(value: string) {
+    return ` ${value.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
+  }
+
+  function send(question: string) {
+    const text = question.trim();
+    if (!text) return;
+    addMessage(text, 'user');
+    const normalized = normalize(text);
+    const match = chatContent.replies.find((item) =>
+      normalize(item.question) === normalized || item.triggers.some((trigger) => trigger.trim().length > 0 && normalized.includes(normalize(trigger)))
+    );
+    addMessage(match?.reply || chatContent.fallback, 'bot');
+    if (input) { input.value = ''; input.focus(); }
+  }
+
+  launcher?.addEventListener('click', () => setOpen(panel?.hidden ?? true));
+  close?.addEventListener('click', () => setOpen(false));
+  panel?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setOpen(false);
+  });
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (input?.reportValidity()) send(input.value);
+  });
+  widget?.querySelectorAll<HTMLButtonElement>('[data-chat-question]').forEach((button) => {
+    button.addEventListener('click', () => send(button.dataset.chatQuestion || ''));
+  });
+</script>
