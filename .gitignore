@@ -1,0 +1,40 @@
+node_modules/
+dist/
+build/
+.astro/
+.wrangler/
+.tools/
+coverage/
+.cache/
+*.log
+npm-debug.log*
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.private.*
+
+# Private or unpublished personal material
+private/
+drafts/
+unpublished/
+*cv-draft*
+*resume-draft*
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.tmp
+
+# Prevent accidental staging of nested checkouts if local copies are restored
+/Portfolio/.git/
+/Portfolio/vipasyan-website/
