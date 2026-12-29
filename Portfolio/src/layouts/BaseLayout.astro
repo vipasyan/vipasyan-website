@@ -3,6 +3,7 @@ import { siteContent as content } from '../content/site';
 import { path } from '../lib/paths';
 import ChatWidget from '../components/ChatWidget.astro';
 import '../styles/global.css';
+import '../styles/dynamic.css';
 import '@fontsource/dm-sans/400.css';
 import '@fontsource/dm-sans/500.css';
 import '@fontsource/dm-sans/600.css';
@@ -39,10 +40,13 @@ const preview = !content.publicationApproved;
     <header class="site-header">
       <div class="shell header-inner">
         <a class="brand" href={path()}><span class="brand-mark" aria-hidden="true">V<span>·</span></span><span>{content.name}</span></a>
-        <nav class="main-nav" aria-label="Main navigation">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-menu-toggle>Menu <span aria-hidden="true">☰</span></button>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation" data-main-nav>
           <a href={path('#work')}>Work</a>
+          <a href={path('#skills')}>Skills</a>
+          <a href={path('#experience')}>Experience</a>
+          <a href={path('#services')}>Services</a>
           <a href={path('#about')}>About</a>
-          <a href={path('#education')}>Education</a>
           <a class="nav-contact" href={path('#contact')}>Get in touch <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
@@ -56,5 +60,13 @@ const preview = !content.publicationApproved;
       </div>
     </footer>
     <ChatWidget />
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+      const nav = document.querySelector<HTMLElement>('[data-main-nav]');
+      function closeMenu() { toggle?.setAttribute('aria-expanded', 'false'); }
+      toggle?.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true')));
+      nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+      document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu(); });
+    </script>
   </body>
 </html>

@@ -1,0 +1,80 @@
+/* Interaction and section styles for the recruiter and project pathways. */
+[hidden] { display: none !important; }
+.menu-toggle { display: none; }
+.main-nav { gap: clamp(.85rem, 1.5vw, 2rem); }
+.hero-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: 2rem; }
+.path-card { position: relative; display: flex; flex-direction: column; min-height: 158px; padding: 1.25rem 1.35rem; border: 1px solid #aeb9a3; color: #20251f; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+.path-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px #20251f16; }
+.path-card-recruiter { background: #dce9ab; }
+.path-card-client { background: #e8ebdf; }
+.path-card > span:first-child { font-size: .64rem; font-weight: 700; letter-spacing: .13em; }
+.path-card strong { max-width: 90%; margin-top: 1.05rem; font-size: 1.12rem; line-height: 1.2; }
+.path-card small { margin-top: .35rem; color: #44543e; font-size: .73rem; }
+.path-arrow { position: absolute; right: 1.2rem; top: 1.1rem; font-size: 1.2rem; }
+.section-aside { max-width: 340px; }
+.section-aside p { color: #596558; line-height: 1.6; font-size: .9rem; }
+.section-aside .text-link { display: inline-block; margin-top: .5rem; }
+.content-pending { border: 1px solid #d5dacd; padding: 2rem; background: #f0f1e9; }
+.content-pending p { color: #596558; line-height: 1.6; }
+.content-pending p:last-child { margin-bottom: 0; }
+.project-filters { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.5rem; }
+.filter-button { border: 1px solid #aab8a0; border-radius: 999px; padding: .65rem 1rem; background: transparent; color: #33452f; font-size: .82rem; font-weight: 700; }
+.filter-button:hover, .filter-button[aria-pressed="true"] { background: #20251f; border-color: #20251f; color: white; }
+.filter-count { color: #566450; font-size: .8rem; }
+.project-card { display: flex; flex-direction: column; border: 1px solid #d3dbcc; background: #f0f1e9; }
+.project-card-top { display: flex; justify-content: space-between; gap: 1rem; }
+.project-status { color: #526647; font-size: .72rem; font-weight: 700; }
+.project-card > p, .service-card p { color: #53614f; line-height: 1.6; }
+.case-details { margin-top: auto; border-top: 1px solid #cdd7c7; padding-top: 1rem; }
+.case-details summary { cursor: pointer; font-size: .84rem; font-weight: 700; }
+.case-details summary span { margin-left: .5rem; }
+.case-details dl { margin: 1.2rem 0 0; }
+.project-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.4rem; }
+.skill-accordion { border-top: 1px solid #cdd6c7; }
+.skill-group { border-bottom: 1px solid #cdd6c7; }
+.skill-group summary { display: grid; grid-template-columns: 3rem 1fr auto; align-items: center; padding: 1.4rem .3rem; cursor: pointer; list-style: none; }
+.skill-group summary::-webkit-details-marker { display: none; }
+.skill-group summary strong { font-size: 1.12rem; }
+.skill-chevron { font-size: 1.5rem; line-height: 1; }
+.skill-group[open] .skill-chevron { transform: rotate(45deg); }
+.skill-body { padding: 0 3rem 1.6rem; color: #52614e; line-height: 1.6; }
+.skill-body ul { display: flex; flex-wrap: wrap; gap: .55rem; list-style: none; padding: 0; margin: 1rem 0; }
+.skill-body li { border: 1px solid #c1ceb9; padding: .35rem .7rem; font-size: .8rem; }
+.skill-evidence { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; font-size: .8rem; }
+.skill-evidence > span { font-weight: 700; }
+.experience-list { display: grid; gap: 0; }
+.experience-card { display: grid; grid-template-columns: minmax(220px, .7fr) 1.3fr; gap: 3rem; border-top: 1px solid #d4dace; padding: 1.8rem 0; }
+.experience-card:last-child { border-bottom: 1px solid #d4dace; }
+.experience-card h3 { font-size: 1.5rem; margin: .6rem 0 .25rem; }
+.experience-card p, .experience-card li { color: #53614f; line-height: 1.6; }
+.service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 2rem; }
+.service-card { padding: 2rem; background: #f7f8f2; border: 1px solid #d2dacb; }
+.service-card h3 { font-size: 1.5rem; }
+.service-card .text-link { display: inline-block; margin-top: .6rem; }
+.process-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: .6rem; padding: 0; margin: 0; list-style: none; }
+.process-list li { border-top: 2px solid #7d9965; padding: 1.1rem .5rem 0 0; }
+.process-list span { display: block; color: #5e754f; font-size: .72rem; margin-bottom: .7rem; }
+.process-list strong { font-size: .95rem; }
+.process-list p { color: #586754; font-size: .79rem; line-height: 1.5; margin-top: .5rem; }
+.hero-copy { animation: enter-up .55s ease both; }
+@keyframes enter-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 1000px) {
+  .header-inner { position: relative; flex-wrap: wrap; }
+  .menu-toggle { display: inline-flex; align-items: center; gap: .6rem; margin-left: auto; padding: .55rem .8rem; border: 1px solid #abb2a4; background: transparent; border-radius: 4px; font-size: .85rem; font-weight: 700; }
+  .main-nav { display: none; width: 100%; padding: 1rem 0; border-top: 1px solid #dcded5; flex-wrap: wrap; gap: 1rem 1.4rem; }
+  .menu-toggle[aria-expanded="true"] + .main-nav { display: flex; }
+  .main-nav .nav-contact { margin-left: 0; }
+}
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .hero-art { max-width: 650px; } .process-list { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 650px) {
+  .header-inner { flex-direction: row; align-items: center; }
+  .main-nav { flex-direction: column; align-items: stretch; }
+  .main-nav a { font-size: .9rem; padding: .4rem 0; }
+  .main-nav .nav-contact { padding: .4rem 0; border: 0; }
+  .hero-paths, .service-grid, .experience-card { grid-template-columns: 1fr; }
+  .path-card { min-height: 130px; }
+  .process-list { grid-template-columns: repeat(2, 1fr); }
+  .skill-body { padding-inline: .5rem; }
+  .section-aside { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-copy { animation: none; } .path-card { transition: none; } }

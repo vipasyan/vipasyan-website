@@ -4,7 +4,7 @@ Static Astro portfolio prepared for the existing GitHub repository `vipasyan/vip
 
 ## Content and design
 
-The homepage has introduction, work, skills, about, education and contact sections. Privacy and Impressum pages are separate. Publications and products stay hidden until verified entries are added. No CV, email address, external profile, work history, project result or publication is invented. The design uses an editorial layout, warm neutral backgrounds, dark text, restrained green accents and mobile spacing. Its illustration is CSS, with no external image request or misleading project imagery.
+The homepage has separate recruiter and project pathways, expandable skill groups and case studies, project filters when multiple categories exist, a five-step project process, a mobile menu, and a contact section. Publications, products, specific services, and external links stay hidden until verified entries are added. No CV, email address, external profile, work history, project result or publication is invented. The design uses an editorial layout, warm neutral backgrounds, dark text, restrained green accents and mobile spacing. Its illustration is CSS, with no external image request or misleading project imagery. Reduced-motion preferences disable the opening transition.
 
 ## Automated chat
 
@@ -52,6 +52,26 @@ After a push to `main`, check **Workers & Pages → vipasyan → Deployments** f
 ## Edit approved information
 
 **All public profile data and the form ID are in `src/content/site.ts`.** Search for `TODO`. Empty optional arrays and links stay hidden. The only academic fact supplied so far is master's studies at Paderborn University. The current headline and descriptions are draft copy, not verified claims. Do not add a job title, achievement, publication, project outcome, client logo or external link until approved for publication.
+
+### Add approved content
+
+Edit `src/content/site.ts` and keep the field names shown below. Replace every bracketed value with information approved for the public site. Bracketed values are examples for this README only; do not leave them in the content file. The editor will check the required fields and allowed project categories/statuses with `npm run check`.
+
+| Content | Where to edit | Required shape or rule |
+| --- | --- | --- |
+| Name, role, introduction | `name`, `role`, `intro`, `summary`, `about` | Use only approved public wording. `publicationApproved` stays `false` until launch review. |
+| Education | `education` | Set `institution`, `degree`, `field`, `period`, `project`, `thesis`, `research`. Empty project/thesis/research details remain hidden. |
+| Experience | `experience` | Add `{ organization, role, period, description, outcomes: [] }` for each verified role. |
+| Skills | `skills` | Add `{ group, detail, items: [], evidenceIds: [] }`. Use groups such as development, cloud, infrastructure, data or AI only where accurate. `evidenceIds` refer to project `id` values. |
+| Services | `services` | Add `{ title, description, relatedProjectIds: [] }` only for confirmed individual offerings. |
+| Projects | `projects` | Add a unique URL-safe `id`, `title`, `category`, `status`, `problem`, `role`, `technologies`, `implementation`, `outcome`. Optional `demoUrl` and `repositoryUrl` must be public. Categories: `Web`, `Android`, `Research`, `Infrastructure`, `Data & AI`, `Other`. Status: `Completed`, `Prototype`, `In progress`. Filters appear when at least two categories are present. |
+| Publications | `publications` | Add `{ title, authors, date, url }` only after citation and public URL verification. |
+| Apps | `products` | Add `{ title, status, description, url? }`; use an accurate status and a public URL when available. |
+| CV | `cvUrl` | Review the PDF and its metadata, place the public-safe file in `public/`, then set `cvUrl` to `/filename.pdf`. Keep drafts out of Git. |
+| External profiles | `links.github`, `links.linkedin`, `links.youtube` | Use exact approved HTTPS URLs. Empty strings hide links. Add app-store profiles to an approved app entry. |
+| Contact | `email`, `form.id` | Set the approved public email and only the public Formspree form ID. Never add passwords or API tokens. The form remains disabled until `form.id` is set. |
+
+The form preserves the existing name, email, enquiry type, organization and message fields. Freelance enquiries reveal optional project type and desired timeline fields. Test real delivery before setting `form.deliveryVerified: true`.
 
 The current site shows a draft notice and uses `noindex, nofollow` and a restrictive robots file while `publicationApproved` is `false`. Its contact panel says setup is required, because no Formspree form ID or approved email has been supplied. It cannot receive messages yet. The privacy and Impressum pages are drafts that need the operator's real details and legal review. Do not set `publicationApproved: true` until the checklist below is complete.
 

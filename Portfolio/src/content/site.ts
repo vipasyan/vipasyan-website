@@ -4,7 +4,21 @@
  * optional links and sections. Do not put credentials or private documents here.
  */
 type Experience = { organization: string; role: string; period: string; description: string; outcomes: string[] };
-type Project = { title: string; problem: string; role: string; technologies: string; implementation: string; outcome: string; url?: string };
+type SkillGroup = { group: string; detail: string; items: string[]; evidenceIds?: string[] };
+type Service = { title: string; description: string; relatedProjectIds?: string[] };
+type Project = {
+  id: string;
+  title: string;
+  category: 'Web' | 'Android' | 'Research' | 'Infrastructure' | 'Data & AI' | 'Other';
+  status: 'Completed' | 'Prototype' | 'In progress';
+  problem: string;
+  role: string;
+  technologies: string;
+  implementation: string;
+  outcome: string;
+  demoUrl?: string;
+  repositoryUrl?: string;
+};
 type Publication = { title: string; authors: string; date: string; url: string };
 type Product = { title: string; status: string; description: string; url?: string };
 
@@ -23,13 +37,10 @@ export const siteContent = {
     youtube: '', // TODO: approved public URL
   },
   about: 'My academic background includes master’s studies at Paderborn University. This overview will be updated with verified background, technical interests and the work I can discuss publicly.', // TODO: confirm wording
-  skills: [
-    { group: 'Engineering', detail: 'Add confirmed languages, frameworks and examples of their use.' },
-    { group: 'Product delivery', detail: 'Add confirmed methods, collaboration experience and outcomes.' },
-    { group: 'Research', detail: 'Add confirmed research methods, tools and topics.' },
-  ], // TODO: replace all three editorial placeholders with verified capabilities
+  skills: [] as SkillGroup[], // Add verified groups such as development, cloud, infrastructure, data or AI; link evidenceIds to project IDs
   experience: [] as Experience[], // TODO: only approved public work
   projects: [] as Project[], // TODO: public links only
+  services: [] as Service[], // Add only services you confirm you offer as an individual
   education: {
     institution: 'Paderborn University',
     degree: 'Master’s studies',
