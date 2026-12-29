@@ -1,14 +1,14 @@
 # Vipasyan website
 
-Static Astro portfolio prepared for the existing GitHub repository `vipasyan/vipasyan-website` and its existing Cloudflare Pages project at `https://vipasyan.pages.dev/`. This repository initially contained only `LICENSE`; no previous website or contact form was present. The site in this commit is an honest **draft preview** until the owner supplies and approves public content, a professional email, and a Formspree endpoint.
+Static Astro portfolio for the existing GitHub repository `vipasyan/vipasyan-website` and its Cloudflare Pages project at `https://vipasyan.pages.dev/`. The public name and email are approved. The site remains a **draft preview** until the remaining profile content, legal details and Formspree endpoint are supplied and reviewed.
 
 ## Content and design
 
-The homepage has separate recruiter and project pathways, expandable skill groups and case studies, project filters when multiple categories exist, a five-step project process, a mobile menu, and a contact section. Publications, products, specific services, and external links stay hidden until verified entries are added. No CV, email address, external profile, work history, project result or publication is invented. The design uses an editorial layout, warm neutral backgrounds, dark text, restrained green accents and mobile spacing. Its illustration is CSS, with no external image request or misleading project imagery. Reduced-motion preferences disable the opening transition.
+The homepage has separate recruiter and project pathways, expandable skill groups and case studies, project filters when multiple categories exist, a five-step project process, a mobile menu, and a contact section. Publications, products, specific services, and external links stay hidden until verified entries are added. No CV, external profile, work history, project result or publication is invented. The design uses an editorial layout, warm neutral backgrounds, dark text, restrained green accents and mobile spacing. Its illustration is CSS, with no external image request or misleading project imagery. Reduced-motion preferences disable the opening transition.
 
 ## Automated chat
 
-The chat button appears on every page and responds immediately in the browser. Add approved entries to `src/content/chat.ts`: `question` is shown as a suggested question, `triggers` are phrases to match in typed messages, and `reply` is the exact response. Entries are checked in order, so put specific topics first. The chat uses its fallback when no entry matches. Messages are not stored or sent to a service, and the chat is clearly labeled as automated. Until reply entries are supplied, it only shows the welcome and fallback messages. All chat text is public and included in the site build; do not put private context or secrets in this file.
+The persistent **Ask a question** button opens a compact desktop panel or full-screen mobile chat. The visible label is **AI assistant**. This first version is a local, deterministic FAQ with no API, paid service, external request, or browser storage. `src/content/chat.ts` reads only approved fields in `src/content/site.ts`; the public name and contact address can be answered now. Detailed answers about experience, skills, projects, services and education require `publicationApproved: true` and corresponding verified entries. Missing information returns an honest fallback with a contact action. While the form ID is empty, the assistant offers the public email instead. No **Online** or **Live** badge is shown because there is no remote chatbot service to check. The introduction uses the approved wording and does not describe the internal answer method. Input is limited to 500 characters and old chat bubbles are pruned; no server-side spam controls are needed because questions never leave the browser. The privacy notice describes this behavior. If a generative service is added later, integrate it server-side, review its free-tier limits and privacy terms, and obtain approval before enabling paid usage or sharing messages with a provider. Never put an API key in browser code or Git.
 
 ## Local development
 
@@ -51,7 +51,7 @@ After a push to `main`, check **Workers & Pages → vipasyan → Deployments** f
 
 ## Edit approved information
 
-**All public profile data and the form ID are in `src/content/site.ts`.** Search for `TODO`. Empty optional arrays and links stay hidden. The only academic fact supplied so far is master's studies at Paderborn University. The current headline and descriptions are draft copy, not verified claims. Do not add a job title, achievement, publication, project outcome, client logo or external link until approved for publication.
+**All public profile data and the form ID are in `src/content/site.ts`.** Search for `TODO`. Empty optional arrays and links stay hidden. The approved public name is Vipasyan Telaprolu; the public contact address is `vipasyan26@gmail.com`. The only academic fact supplied so far is master's studies at Paderborn University. The current headline and descriptions are draft copy, not verified claims. Do not add a job title, achievement, publication, project outcome, client logo or external link until approved for publication.
 
 ### Add approved content
 
@@ -73,7 +73,7 @@ Edit `src/content/site.ts` and keep the field names shown below. Replace every b
 
 The form preserves the existing name, email, enquiry type, organization and message fields. Freelance enquiries reveal optional project type and desired timeline fields. Test real delivery before setting `form.deliveryVerified: true`.
 
-The current site shows a draft notice and uses `noindex, nofollow` and a restrictive robots file while `publicationApproved` is `false`. Its contact panel says setup is required, because no Formspree form ID or approved email has been supplied. It cannot receive messages yet. The privacy and Impressum pages are drafts that need the operator's real details and legal review. Do not set `publicationApproved: true` until the checklist below is complete.
+The current site shows a draft notice and uses `noindex, nofollow` and a restrictive robots file while `publicationApproved` is `false`. Its contact panel says setup is required because no Formspree form ID has been supplied. The form cannot receive messages yet; the email link is available. The privacy and Impressum pages are drafts that need the remaining details and legal review. Do not set `publicationApproved: true` until the checklist below is complete.
 
 ### Contact setup and real test
 
@@ -85,10 +85,10 @@ The Formspree free tier currently starts at [50 submissions per month](https://h
 
 ### Publication checklist
 
-- Replace the placeholder name, role, introduction, availability statement, about copy and skill examples with approved content.
+- Confirm the role, introduction, availability statement, about copy and skill examples with approved content. The name is already approved.
 - Add at least one approved case study and approved academic project, thesis and research descriptions. Leave publications and products empty unless their details are verified.
 - Add only approved public social links. Add a CV to `public/` only after reviewing its contents and metadata. Keep draft CVs and unpublished documents under ignored local directories such as `private/` or `drafts/`.
-- Add an approved professional contact email and Formspree form ID; verify a real message reaches the configured inbox.
+- Add a Formspree form ID and verify a real message reaches the configured inbox. The public email is already set.
 - Complete and review `src/pages/privacy.astro`, `src/pages/impressum.astro` and the legal fields in `src/content/site.ts` for the operator's actual jurisdiction, address, contact method, GDPR basis and retention. Confirm Formspree settings and the notice date. If an identifier is not applicable, record that decision after review.
 - Check the site on a phone, tablet and desktop, including keyboard navigation and the real contact flow.
 - Run `npm run launch:check`. Set `publicationApproved: true` only after completing the above. That removes the preview indexing block. Rebuild and recheck before pushing a public launch.

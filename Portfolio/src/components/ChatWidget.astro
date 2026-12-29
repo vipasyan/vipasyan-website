@@ -5,34 +5,33 @@ import { path } from '../lib/paths';
 
 <div class="chat-widget" data-chat-widget>
   <button class="chat-launcher" type="button" aria-expanded="false" aria-controls="chat-panel" data-chat-launcher>
-    <span class="chat-launcher-icon" aria-hidden="true">✦</span>
-    <span>Ask a question</span>
+    <svg class="chat-robot" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3v4M12 3h8M5 13a6 6 0 0 1 6-6h10a6 6 0 0 1 6 6v9a6 6 0 0 1-6 6H11a6 6 0 0 1-6-6v-9Z" stroke="currentColor" stroke-width="2"/><path d="M10 19h12M11 14h.01M21 14h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <span class="chat-launcher-copy"><strong>Ask a question</strong><small>AI assistant</small></span>
   </button>
 
-  <section class="chat-panel" id="chat-panel" aria-label="Automated chat" hidden data-chat-panel>
+  <section class="chat-panel" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden data-chat-panel>
     <div class="chat-header">
-      <div><strong>Ask a question</strong><span>Instant, prepared replies</span></div>
-      <button class="chat-close" type="button" aria-label="Close chat" data-chat-close>×</button>
+      <div class="chat-header-title"><svg class="chat-robot" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3v4M12 3h8M5 13a6 6 0 0 1 6-6h10a6 6 0 0 1 6 6v9a6 6 0 0 1-6 6H11a6 6 0 0 1-6-6v-9Z" stroke="currentColor" stroke-width="2"/><path d="M10 19h12M11 14h.01M21 14h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><div><strong id="chat-title">AI assistant</strong><span>Skills, experience, projects and services</span></div></div>
+      <button class="chat-close" type="button" aria-label="Close AI assistant" data-chat-close>×</button>
     </div>
     <div class="chat-messages" role="log" aria-label="Chat messages" aria-live="polite" aria-relevant="additions" data-chat-messages>
       <p class="chat-message chat-message-bot">{chatContent.welcome}</p>
     </div>
-    {chatContent.replies.length > 0 && <div class="chat-suggestions" aria-label="Suggested questions">
-      {chatContent.replies.map((item) => <button type="button" data-chat-question={item.question}>{item.question}</button>)}
-    </div>}
+    <div class="chat-suggestions" aria-label="Suggested questions">
+      {chatContent.suggestions.map((question) => <button type="button" data-chat-question={question}>{question}</button>)}
+    </div>
     <form class="chat-form" data-chat-form>
       <label class="chat-input-label" for="chat-input">Your question</label>
-      <div class="chat-input-row">
-        <input id="chat-input" name="question" type="text" autocomplete="off" maxlength="500" required placeholder="Type your question…" data-chat-input />
-        <button type="submit" aria-label="Send question">Send</button>
-      </div>
+      <div class="chat-input-row"><input id="chat-input" name="question" type="text" autocomplete="off" maxlength="500" required placeholder="Type your question…" data-chat-input /><button type="submit">Send</button></div>
     </form>
-    <p class="chat-disclaimer">Automated replies. This chat is not monitored live. <a href={path('#contact')}>Contact</a></p>
+    <p class="chat-error" role="alert" hidden data-chat-error>AI assistant unavailable. Please use the <a href={path('#contact')}>contact options</a> instead.</p>
+    <p class="chat-disclaimer">Answers use approved public site content. No live agent or external AI service is connected. <a href={path('#contact')}>Contact options</a></p>
   </section>
+  <noscript><style>.chat-launcher{display:none}</style><p class="chat-noscript">AI assistant unavailable without JavaScript. <a href={path('#contact')}>Use the contact options</a>.</p></noscript>
 </div>
 
 <script>
-  import { chatContent } from '../content/chat';
+  import { answerQuestion, type ChatAnswer } from '../content/chat';
 
   const widget = document.querySelector<HTMLElement>('[data-chat-widget]');
   const launcher = widget?.querySelector<HTMLButtonElement>('[data-chat-launcher]');
@@ -41,50 +40,67 @@ import { path } from '../lib/paths';
   const form = widget?.querySelector<HTMLFormElement>('[data-chat-form]');
   const input = widget?.querySelector<HTMLInputElement>('[data-chat-input]');
   const messages = widget?.querySelector<HTMLElement>('[data-chat-messages]');
+  const error = widget?.querySelector<HTMLElement>('[data-chat-error]');
+  const mobile = window.matchMedia('(max-width: 650px)');
 
   function setOpen(open: boolean) {
-    if (!panel || !launcher) return;
+    if (!panel || !launcher || !widget) return;
     panel.hidden = !open;
+    widget.dataset.open = String(open);
     launcher.setAttribute('aria-expanded', String(open));
+    panel.setAttribute('aria-modal', String(open && mobile.matches));
+    document.body.classList.toggle('chat-open', open && mobile.matches);
     if (open) input?.focus();
     else launcher.focus();
   }
 
-  function addMessage(message: string, sender: 'bot' | 'user') {
+  function addMessage(message: string, sender: 'bot' | 'user', action?: Pick<ChatAnswer, 'actionLabel' | 'actionHref'>) {
     if (!messages) return;
     const bubble = document.createElement('p');
     bubble.className = `chat-message chat-message-${sender}`;
-    bubble.textContent = message;
+    bubble.append(document.createTextNode(message));
+    if (action) {
+      const link = document.createElement('a');
+      link.href = action.actionHref;
+      link.textContent = action.actionLabel;
+      bubble.append(link);
+    }
     messages.append(bubble);
+    while (messages.children.length > 41) messages.children[1]?.remove();
     messages.scrollTop = messages.scrollHeight;
-  }
-
-  function normalize(value: string) {
-    return ` ${value.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
   }
 
   function send(question: string) {
     const text = question.trim();
     if (!text) return;
     addMessage(text, 'user');
-    const normalized = normalize(text);
-    const match = chatContent.replies.find((item) =>
-      normalize(item.question) === normalized || item.triggers.some((trigger) => trigger.trim().length > 0 && normalized.includes(normalize(trigger)))
-    );
-    addMessage(match?.reply || chatContent.fallback, 'bot');
+    try {
+      const answer = answerQuestion(text);
+      addMessage(answer.text, 'bot', answer);
+      if (error) error.hidden = true;
+    } catch {
+      if (error) error.hidden = false;
+    }
     if (input) { input.value = ''; input.focus(); }
   }
 
   launcher?.addEventListener('click', () => setOpen(panel?.hidden ?? true));
   close?.addEventListener('click', () => setOpen(false));
   panel?.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setOpen(false);
+    if (event.key === 'Escape') { event.preventDefault(); setOpen(false); return; }
+    if (event.key !== 'Tab' || !mobile.matches || !panel) return;
+    const focusable = [...panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled])')].filter((item) => item.getClientRects().length > 0);
+    const first = focusable[0];
+    const last = focusable.at(-1);
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
   });
-  form?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    if (input?.reportValidity()) send(input.value);
+  mobile.addEventListener('change', () => {
+    if (panel?.hidden) return;
+    panel?.setAttribute('aria-modal', String(mobile.matches));
+    document.body.classList.toggle('chat-open', mobile.matches);
   });
-  widget?.querySelectorAll<HTMLButtonElement>('[data-chat-question]').forEach((button) => {
-    button.addEventListener('click', () => send(button.dataset.chatQuestion || ''));
-  });
+  form?.addEventListener('submit', (event) => { event.preventDefault(); if (input?.reportValidity()) send(input.value); });
+  widget?.querySelectorAll<HTMLButtonElement>('[data-chat-question]').forEach((button) => button.addEventListener('click', () => send(button.dataset.chatQuestion || '')));
+  panel?.querySelectorAll<HTMLAnchorElement>('a').forEach((link) => link.addEventListener('click', () => { if (!link.href.startsWith('mailto:')) setOpen(false); }));
 </script>

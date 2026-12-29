@@ -24,12 +24,12 @@ type Product = { title: string; status: string; description: string; url?: strin
 
 export const siteContent = {
   publicationApproved: false, // TODO: set true only after all content, legal details and form delivery are reviewed
-  name: 'Your Name', // TODO: approved public name
+  name: 'Vipasyan Telaprolu', // Approved public name
   role: 'Software developer', // TODO: confirm your preferred professional title
   location: '', // Optional public location; leave empty if private
   intro: 'I build thoughtful software and help turn technical ideas into useful products.', // TODO: replace with your approved positioning
   summary: 'Available for conversations about software roles and selected development projects.', // TODO: confirm availability and wording
-  email: '', // TODO: approved professional contact email
+  email: 'vipasyan26@gmail.com', // Public contact address previously approved for the chat fallback
   cvUrl: '', // TODO: path to an approved CV, e.g. /cv.pdf; no CV is bundled
   links: {
     github: '', // TODO: approved public URL
@@ -57,7 +57,7 @@ export const siteContent = {
     deliveryVerified: false, // TODO: set true only after a real test reaches the configured inbox
   },
   legal: {
-    operatorName: '', // TODO: full legal name for Impressum
+    operatorName: 'Vipasyan Telaprolu', // Approved public name; remaining legal details still need review
     serviceAddress: '', // TODO: legally suitable address, reviewed before publication
     contactMethod: '', // TODO: additional rapid contact method if required
     businessDetails: '', // TODO: register, VAT ID, supervisory details if applicable
