@@ -6,6 +6,10 @@ Static Astro portfolio prepared for the existing GitHub repository `vipasyan/vip
 
 The homepage has introduction, work, skills, about, education and contact sections. Privacy and Impressum pages are separate. Publications and products stay hidden until verified entries are added. No CV, email address, external profile, work history, project result or publication is invented. The design uses an editorial layout, warm neutral backgrounds, dark text, restrained green accents and mobile spacing. Its illustration is CSS, with no external image request or misleading project imagery.
 
+## Automated chat
+
+The chat button appears on every page and responds immediately in the browser. Add approved entries to `src/content/chat.ts`: `question` is shown as a suggested question, `triggers` are phrases to match in typed messages, and `reply` is the exact response. Entries are checked in order, so put specific topics first. The chat uses its fallback when no entry matches. Messages are not stored or sent to a service, and the chat is clearly labeled as automated. Until reply entries are supplied, it only shows the welcome and fallback messages. All chat text is public and included in the site build; do not put private context or secrets in this file.
+
 ## Local development
 
 Use Node.js 22.24.0 (see `.node-version`) and npm:
